@@ -75,13 +75,52 @@ def get_student_script(problem_id):
     unit, chapter, _ = parts
     location = os.path.join(f"Unit-{unit}", f"Chapter-{chapter}", f"{problem_id}.py")
     if not os.path.exists(location):
-        raise FileNotFoundError(f"Student script not found: {location}")
+        raise FileNotFoundError(
+            f"Student script not found: {location}\n"
+            f"    Hint: is your file named exactly {problem_id}.py "
+            f"and saved in Unit-{unit}/Chapter-{chapter}?"
+        )
     return location
 
 
 def print_coloured(message, colour):
     """Prints a coloured message. Resets the colour after the message."""
     print(f"{colour}{message}{Colour.RESET}")
+
+
+# Windows uses "python"; macOS, Linux and ChromeOS use "python3"
+PYTHON_CMD = "python" if os.name == "nt" else "python3"
+REPO_FOLDER = os.path.dirname(os.path.abspath(__file__))
+REPO_NAME = os.path.basename(REPO_FOLDER)
+
+
+def print_usage_reminder():
+    """Remind students how to run the tester and where to run it from."""
+    print_coloured("\nREMINDER: How to test one question", Colour.CYAN)
+    print(f"    {PYTHON_CMD} test.py 01-02-01")
+    print_coloured(
+        "    (Replace 01-02-01 with your question's ID: Unit-Chapter-Question)",
+        Colour.GREY,
+    )
+    print_coloured(f"\nAre you in the {REPO_NAME} folder?", Colour.CYAN)
+    print("    Hint: type  pwd  to see which folder you are in.")
+    print(f"    It should end in /{REPO_NAME}")
+    print(f"    If it doesn't, use cd to get there, e.g.  cd {REPO_NAME}")
+
+
+def check_working_folder():
+    """Stop if the student ran the tester from the wrong folder."""
+    if os.path.abspath(os.getcwd()) != REPO_FOLDER:
+        print_coloured(
+            f"You are not in the {REPO_NAME} folder!", Colour.RED
+        )
+        print(f"    You are in:       {os.getcwd()}")
+        print(f"    You should be in: {REPO_FOLDER}")
+        print_coloured(
+            f"    Hint: cd into {REPO_NAME}, then run {PYTHON_CMD} test.py again.",
+            Colour.GREY,
+        )
+        sys.exit(1)
 
 
 def run_io_test(test_folder, student_script):
@@ -251,10 +290,14 @@ def run_tests_for_problem(problem_id):
 
 
 def main():
+    check_working_folder()
+
     # If arguments are provided, run for specific problem
     if len(sys.argv) > 1:
         problem_id = sys.argv[1]
         status, _, _ = run_tests_for_problem(problem_id)
+        if status == "SKIP":
+            print_usage_reminder()
         return 0 if status != "FAIL" else 1
 
     # Otherwise, run all tests
@@ -295,6 +338,7 @@ def main():
     print(f"Total Test Cases Passed: {Colour.GREEN}{test_case_stats['PASS']}{Colour.RESET}")
     print(f"Total Test Cases Failed: {Colour.RED}{test_case_stats['FAIL']}{Colour.RESET}")
     print("=" * 40)
+    print_usage_reminder()
 
     return 0 if question_stats["FAIL"] == 0 else 1
 
