@@ -4,18 +4,19 @@ Lists, reading files into lists, list comprehension, and string methods.
 
 Each row links to the problem statement. IDs follow `Unit-Chapter-Question`.
 
-## Chapter 1
+## Chapter 1 - Basic List Methods
 
 | Problem                            | Title                  |
 | ---------------------------------- | ---------------------- |
 | [04-01-01](Chapter-01/04-01-01.md) | Add 5 Elements to List |
 | [04-01-02](Chapter-01/04-01-02.md) | Get in There Lewis     |
 | [04-01-03](Chapter-01/04-01-03.md) | List Fruit Ninja       |
-| [04-01-04](Chapter-01/04-01-04.md) | 04-01-04               |
-| [04-01-05](Chapter-01/04-01-05.md) | 04-01-05               |
+| [04-01-04](Chapter-01/04-01-04.md) | Costly Insertion       |
+| [04-01-05](Chapter-01/04-01-05.md) | Affordable Appending   |
 | [04-01-06](Chapter-01/04-01-06.md) | 04-01-06               |
-| [04-01-07](Chapter-01/04-01-07.md) | 04-01-07               |
-| [04-01-08](Chapter-01/04-01-08.md) | 04-01-08               |
+| [04-01-07](Chapter-01/04-01-07.md) | Line Em Up             |
+| [04-01-08](Chapter-01/04-01-08.md) | Line Em Down           |
+| [04-01-09](Chapter-01/04-01-09.md) | Original and Sorted    |
 
 ## Chapter 2 - Building and modifying lists in loops
 
@@ -36,7 +37,7 @@ Each row links to the problem statement. IDs follow `Unit-Chapter-Question`.
 | [04-03-02](Chapter-03/04-03-02.md) | Memestocks     |
 | [04-03-03](Chapter-03/04-03-03.md) | Bird Tally     |
 
-## Chapter 4 - List comprehension
+## Chapter 4 - List Comprehensions
 
 | Problem                            | Title                   |
 | ---------------------------------- | ----------------------- |
