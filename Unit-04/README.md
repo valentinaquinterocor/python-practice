@@ -4,7 +4,7 @@ Lists, reading files into lists, list comprehension, and string methods.
 
 Each row links to the problem statement. IDs follow `Unit-Chapter-Question`.
 
-## Chapter 1
+## Chapter 1 - Basic List Methods
 
 | Problem                            | Title                  |
 | ---------------------------------- | ---------------------- |
